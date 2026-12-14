@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Brand Color Variables — "Warm Punjabi Dhaba, Elevated"
+   ========================================================================== */
+:root {
+  --color-maroon: #7A1F2B;
+  --color-turmeric: #E8A317;
+  --color-cream: #FFF6E5;
+  --color-charcoal: #2B2623;
+  --color-wood: #6B4226;
+  --color-wood-border: #E5D2B8;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-turmeric);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle Phulkari-inspired geometric embroidery border pattern (SVG data URI) */
+.phulkari-divider {
+  height: 22px;
+  width: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M0 11h48' stroke='%23E5D2B8' stroke-width='1' stroke-dasharray='2 2'/%3E%3Cpolygon points='24,2 32,11 24,20 16,11' fill='%237A1F2B' opacity='0.88'/%3E%3Cpolygon points='24,6 28,11 24,16 20,11' fill='%23E8A317'/%3E%3Ccircle cx='24' cy='11' r='1.6' fill='%23FFF6E5'/%3E%3Cpolygon points='0,7 4,11 0,15' fill='%23E8A317' opacity='0.75'/%3E%3Cpolygon points='48,7 44,11 48,15' fill='%23E8A317' opacity='0.75'/%3E%3Ccircle cx='9' cy='11' r='2' fill='%236B4226' opacity='0.55'/%3E%3Ccircle cx='39' cy='11' r='2' fill='%236B4226' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.phulkari-top-trim {
+  height: 6px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-maroon) 0px,
+    var(--color-maroon) 18px,
+    var(--color-turmeric) 18px,
+    var(--color-turmeric) 30px,
+    #6B4226 30px,
+    #6B4226 42px
+  );
+}
+
+/* Warm subtle linen grain backdrop */
+.dhaba-surface {
+  background-image: radial-gradient(rgba(107, 66, 38, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Hide scrollbar cleanly for horizontal mobile category tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gentle scroll reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Honeypot field strictly off-screen */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
